@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude Master Portal</title>
+    <style>
+        /* Modern Gradient Background */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            min-height: 100vh; 
+            margin: 0; 
+            padding: 40px; 
+            display: flex;
+            justify-content: center;
+        }
+
+        .container { 
+            max-width: 850px; 
+            width: 100%;
+            background: white; 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3); 
+        }
+
+        h1 { 
+            color: #4a148c; 
+            text-align: center; 
+            font-size: 2.8em; 
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* Category Selection Buttons */
+        .menu { 
+            display: flex; 
+            gap: 20px; 
+            justify-content: center; 
+            margin-bottom: 40px; 
+        }
+
+        .btn-choice { 
+            padding: 15px 35px; 
+            border: none; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            text-decoration: none; 
+            color: white; 
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .logical { background: #ff9800; } /* Orange */
+        .quant { background: #00bcd4; }    /* Teal */
+
+        .btn-choice:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2); 
+            filter: brightness(1.1);
+        }
+
+        /* Question Cards */
+        .q-card { 
+            background: #fdfdfd; 
+            padding: 25px; 
+            border-left: 8px solid #764ba2; 
+            margin-bottom: 25px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .q-text {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .option-item { 
+            display: block; 
+            margin: 12px 0; 
+            cursor: pointer; 
+            padding: 12px; 
+            border-radius: 8px; 
+            background: #fff;
+            border: 1px solid #eee;
+            transition: 0.2s; 
+        }
+
+        .option-item:hover { 
+            background: #f0f0ff; 
+            border-color: #764ba2;
+        }
+
+        .option-item input {
+            margin-right: 15px;
+            transform: scale(1.2);
+        }
+
+        /* Submit Button */
+        .submit-btn { 
+            background: #4caf50; 
+            color: white; 
+            border: none; 
+            padding: 20px; 
+            width: 100%; 
+            border-radius: 12px; 
+            font-size: 22px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            margin-top: 30px; 
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .submit-btn:hover { 
+            background: #388e3c; 
+            transform: scale(1.02);
+        }
+
+        .welcome-msg {
+            text-align: center;
+            padding: 60px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Aptitude Master</h1>
+        <p class="subtitle">Select a category to generate 5 random questions</p>
+        
+        <div class="menu">
+            <a href="?category=Logical" class="btn-choice logical">Logical Reasoning</a>
+            <a href="?category=Quantitative" class="btn-choice quant">Quantitative Aptitude</a>
+        </div>
+
+        {% if questions %}
+            <form method="POST" action="">
+                {% csrf_token %}
+                {% for q in questions %}
+                <div class="q-card">
+                    <div class="q-text">Q{{ forloop.counter }}: {{ q.question_text }}</div>
+                    
+                    <label class="option-item">
+                        <input type="radio" name="question_{{q.id}}" value="{{q.option1}}" required> 
+                        {{q.option1}}
+                    </label>
+                    
+                    <label class="option-item">
+                        <input type="radio" name="question_{{q.id}}" value="{{q.option2}}"> 
+                        {{q.option2}}
+                    </label>
+                    
+                    <label class="option-item">
+                        <input type="radio" name="question_{{q.id}}" value="{{q.option3}}"> 
+                        {{q.option3}}
+                    </label>
+                    
+                    <label class="option-item">
+                        <input type="radio" name="question_{{q.id}}" value="{{q.option4}}"> 
+                        {{q.option4}}
+                    </label>
+                </div>
+                {% endfor %}
+                
+                <button type="submit" class="submit-btn">Finish & View My Score</button>
+            </form>
+        {% else %}
+            <div class="welcome-msg">
+                <img src="https://cdn-icons-png.flaticon.com/512/2643/2643501.png" width="100" style="opacity: 0.5; margin-bottom: 20px;">
+                <h3>Ready to start?</h3>
+                <p>Choose your preferred section above to begin the challenge.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

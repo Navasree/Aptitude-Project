@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Results</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f4f7;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        background: white;
+        padding: 30px;
+        width: 350px;
+        text-align: center;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        margin-bottom: 20px;
+    }
+
+    .success {
+        color: green;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .score {
+        font-size: 50px;
+        color: #3b5bdb;
+        margin: 20px 0;
+    }
+
+    .row {
+        display: flex;
+        justify-content: space-between;
+        margin: 10px 0;
+        font-size: 16px;
+    }
+
+    .correct {
+        color: green;
+    }
+
+    .wrong {
+        color: red;
+    }
+
+    .star {
+        color: orange;
+    }
+
+    hr {
+        margin: 15px 0;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Results</h2>
+    <hr>
+
+    <div class="success">Congratulations!</div>
+    <p>You scored:</p>
+
+    <div class="score">2 / 2</div>
+
+    <hr>
+
+    <div class="row correct">
+        ✔ Correct Answers: 2
+    </div>
+
+    <div class="row wrong">
+        ✖ Incorrect Answers: 0
+    </div>
+
+    <div class="row star">
+        ⭐ Your Score: 2 / 2
+    </div>
+
+</div>
+
+</body>
+</html>

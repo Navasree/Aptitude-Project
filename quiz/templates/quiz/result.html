@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Quiz Results</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 50px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; border-top: 8px solid #4caf50; }
+        h1 { color: #333; }
+        .score-box { font-size: 60px; font-weight: bold; color: #4caf50; margin: 20px 0; padding: 20px; border: 4px dashed #4caf50; border-radius: 15px; }
+        .btn-home { display: inline-block; padding: 12px 25px; background: #764ba2; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Test Completed!</h1>
+        <p>Your Final Score:</p>
+        <div class="score-box">
+            {{ score }} / {{ total }}
+        </div>
+        <a href="/" class="btn-home">Try Another Category</a>
+    </div>
+</body>
+</html>
